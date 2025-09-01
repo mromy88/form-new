@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrier Onboarding Form</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- General Styles & Variables --- */
+        :root {
+            /* Updated color scheme */
+            --primary-color: #111827; /* Near-black for titles and buttons */
+            --secondary-color: #F3F4F6; /* Light grey for the page background */
+            --text-color: #333;
+            --border-color: #D1D5DB;
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        /* --- Form Container & Header --- */
+        .form-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+        }
+
+        .form-header h1 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            font-weight: 600;
+        }
+
+        .form-header p {
+            color: #6B7280;
+            margin-top: 0.5rem;
+        }
+        
+        .logo-container {
+            /* This centers your SVG and gives it space at the bottom */
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .logo-container svg {
+            /* This makes your SVG responsive */
+            max-width: 250px;
+            width: 100%;
+            height: auto;
+        }
+
+        /* --- Section Styling --- */
+        .form-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .form-section h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        /* --- Input Grid & Field Styling --- */
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        
+        label .required-star {
+            color: #EF4444;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: var(--font-family);
+            font-size: 1rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.2);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* --- Dynamic "Add" Sections --- */
+        .dynamic-section {
+            background-color: #F9FAFB;
+            border: 1px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .dynamic-item {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .dynamic-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: background-color 0.2s, transform 0.1s;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-add {
+            background-color: #E5E7EB; /* Light grey */
+            color: #111827; /* Near-black */
+            margin-top: 1rem;
+        }
+        
+        .btn-add:hover {
+            background-color: #D1D5DB; /* Darker grey */
+        }
+        
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: #fff;
+            width: 100%;
+            font-size: 1.2rem;
+            padding: 1rem;
+        }
+        
+        .btn-submit:hover {
+            background-color: #000;
+            transform: translateY(-2px);
+        }
+
+        /* --- Upload & Checkbox Styling --- */
+        .upload-group label, .checkbox-group-title {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .checkbox-container, .radio-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+        
+        .checkbox-item, .radio-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .checkbox-item input, .radio-item input {
+            margin-right: 0.5rem;
+        }
+
+        /* Verification Section */
+        .verification-box {
+            background-color: #F9FAFB;
+            border-left: 4px solid var(--primary-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+        .verification-box p {
+            margin-bottom: 1rem;
+        }
+
+        /* Hidden by default */
+        .hidden {
+            display: none;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem 0.5rem;
+            }
+            .form-container {
+                padding: 1.5rem;
+            }
+            .form-header h1 {
+                font-size: 1.8rem;
+            }
+            .form-section h2 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <header class="form-header">
+            <div class="logo-container">
+                <svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 787.98 223.27">
+  <!-- Generator: Adobe Illustrator 29.4.0, SVG Export Plug-In . SVG Version: 2.1.0 Build 152)  -->
+  <g>
+    <path d="M61.02,175.54v11.99h-20.94v35.04h-15.02v-35.04H4.12v-11.99h56.9Z"/>
+    <path d="M74.83,175.54h34.62q16.22,0,19.25,1.83c3.6,2.19,4.65,5.29,4.65,13.47,0,6.84-.7,9.45-3.03,11.42-1.41,1.13-2.75,1.69-5.71,2.12,7.26.85,8.53,2.96,8.25,13.82v4.37h-14.1v-2.47c0-9.09-.49-9.59-9.38-9.45h-20.23v11.92h-14.31v-47.03ZM109.31,198.88q7.05-.14,8.04-.7c1.27-.78,1.69-2.12,1.69-5.22s-.49-4.44-1.9-5.08c-1.06-.49-1.2-.49-7.83-.56h-20.16v11.56h20.16Z"/>
+    <path d="M162.39,175.54v21.64c.14,7.4.14,7.47.49,9.38.78,3.74,3.53,4.51,15.72,4.51,9.87,0,12.83-.42,14.38-2.12,1.13-1.2,1.41-2.47,1.69-6.56.07-1.76.14-4.16.14-5.22v-21.64h14.31v21.64c-.21,10.65-.28,11.42-.7,14.74-.78,5.36-4.37,9.09-9.73,10.22-4.23.85-8.95,1.13-19.88,1.13-17.98,0-23.62-.99-27.14-4.72-2.26-2.33-3.03-5.08-3.38-11.49q-.14-1.97-.21-9.87v-21.64h14.31Z"/>
+    <path d="M284.43,204.45c.07,2.68.14,3.74.14,4.44,0,7.4-1.9,10.86-6.77,12.62-3.81,1.27-9.02,1.76-19.81,1.76-17.91,0-23.83-.56-27.71-2.54-3.45-1.76-5.01-4.51-5.57-9.8-.21-2.12-.28-5.99-.28-11.56,0-10.93.35-14.74,1.48-17.41,2.68-5.92,7.9-7.12,32.15-7.12,12.13,0,16.5.42,19.74,1.97,4.3,2.04,5.85,5.5,5.85,13.25v2.33h-14.31c-.14-2.75-.28-3.38-.85-4.16-.85-1.2-4.79-1.62-14.52-1.62-8.95,0-11.56.28-12.97,1.41-1.69,1.41-2.26,4.16-2.26,11.28,0,12.06.21,12.2,15.3,12.2s15.93-.07,16-7.05h14.38Z"/>
+    <path d="M313.55,175.54v17.06h7.83l18.61-17.34h21.93l-27.21,23.34,29.47,23.97h-21.72l-21.08-17.98h-7.83v17.98h-14.31v-47.03h14.31Z"/>
+    <path d="M429.1,175.54v11.07h-37.93v6.84h36.03v10.36h-36.03v7.47h38.21v11.28h-52.31v-47.03h52.03Z"/>
+    <path d="M443.76,175.54h34.62q16.22,0,19.25,1.83c3.6,2.19,4.65,5.29,4.65,13.47,0,6.84-.7,9.45-3.03,11.42-1.41,1.13-2.75,1.69-5.71,2.12,7.26.85,8.53,2.96,8.25,13.82v4.37h-14.1v-2.47c0-9.09-.49-9.59-9.38-9.45h-20.23v11.92h-14.31v-47.03ZM478.24,198.88q7.05-.14,8.04-.7c1.27-.78,1.69-2.12,1.69-5.22s-.49-4.44-1.9-5.08c-1.06-.49-1.2-.49-7.83-.56h-20.16v11.56h20.16Z"/>
+    <path d="M529.7,206.99c0,2.61.28,3.74,1.41,4.44,1.55.92,1.69.92,12.97.99q15.37-.07,15.37-4.16c0-2.82-1.06-3.53-5.64-3.6-1.62,0-6.27-.21-11.28-.42-5.22-.28-9.87-.49-11.42-.49-6.84-.21-10.15-1.2-12.27-3.6-1.76-2.12-2.61-5.15-2.61-9.87,0-6.98,1.62-11.21,4.94-13.04,3.67-1.97,7.75-2.4,24.75-2.4,13.11,0,18.05.63,21.43,2.61,3.03,1.9,4.3,4.94,4.3,10.72,0,.28,0,1.27-.07,2.19h-13.82c-.07-2.33-.28-2.96-1.06-3.67-1.13-.92-2.75-1.06-13.54-1.06-12.06,0-13.04.28-13.04,3.74,0,1.69.63,2.61,1.97,3.03,1.27.35,4.94.56,15.23.85,15.16.42,18.33.85,21.29,2.61,3.45,2.04,4.72,5.29,4.72,11.99,0,7.97-1.83,11.99-6.42,13.82-2.89,1.27-8.53,1.62-23.2,1.62s-19.88-.63-23.27-2.54c-3.53-1.97-4.65-4.79-4.65-11.49v-2.26h13.89Z"/>
+    <path d="M674.72,204.45c.07,2.68.14,3.74.14,4.44,0,7.4-1.9,10.86-6.77,12.62-3.81,1.27-9.02,1.76-19.81,1.76-17.91,0-23.83-.56-27.71-2.54-3.45-1.76-5.01-4.51-5.57-9.8-.21-2.12-.28-5.99-.28-11.56,0-10.93.35-14.74,1.48-17.41,2.68-5.92,7.9-7.12,32.15-7.12,12.13,0,16.5.42,19.74,1.97,4.3,2.04,5.85,5.5,5.85,13.25v2.33h-14.31c-.14-2.75-.28-3.38-.85-4.16-.85-1.2-4.79-1.62-14.52-1.62-8.95,0-11.56.28-12.97,1.41-1.69,1.41-2.26,4.16-2.26,11.28,0,12.06.21,12.2,15.3,12.2s15.93-.07,16-7.05h14.38Z"/>
+    <path d="M748.82,178.08c3.6,2.75,4.65,7.47,4.65,20.94s-1.06,18.26-4.65,21.01c-3.6,2.75-8.04,3.24-27.5,3.24s-24.18-.49-27.78-3.24c-3.67-2.82-4.65-7.47-4.65-21.29s1.06-17.91,4.65-20.66c3.6-2.75,8.04-3.24,27.64-3.24s24.04.49,27.64,3.24ZM707.5,187.67c-3.53.92-4.3,3.1-4.3,12.62,0,5.85.49,7.76,2.12,9.09,1.9,1.48,4.16,1.69,16,1.69s13.89-.28,15.72-1.69c1.62-1.27,2.12-3.31,2.12-9.02,0-6.77-.35-9.45-1.62-11.07-1.48-2.04-3.1-2.26-16.36-2.26-9.73,0-11.7.07-13.68.63Z"/>
+    <path d="M783.85,210.09v12.48h-15.02v-12.48h15.02Z"/>
+  </g>
+  <g>
+    <path d="M102.52,47.47c0,2.32-.15,7.58-.31,11.44-.62,8.97-1.24,11.75-3.71,14.38-3.4,3.71-9.9,4.64-31.55,4.64-26.75,0-32.78-1.7-34.48-9.9-.77-4.17-.77-4.33-1.08-20.57V0H0v47.47q.15,17.32.46,21.65c.77,14.07,2.47,20.1,7.42,25.21,7.73,8.2,20.1,10.36,59.53,10.36,23.97,0,34.33-.62,43.61-2.47,11.75-2.47,19.64-10.67,21.34-22.42.93-7.27,1.08-8.97,1.55-32.32V0h-31.39v47.47Z"/>
+    <polygon points="269.52 76.85 266.27 76.85 212.3 0 157.25 0 157.25 103.14 189.26 103.14 188.49 26.13 191.89 26.13 246.17 103.14 300.75 103.14 300.75 0 268.74 0 269.52 76.85"/>
+    <rect x="324.4" width="32.94" height="103.14"/>
+    <polygon points="375.27 26.29 421.2 26.29 421.2 103.14 454.14 103.14 454.14 26.29 500.06 26.29 500.06 0 375.27 0 375.27 26.29"/>
+    <polygon points="548.92 62.01 627.94 62.01 627.94 39.28 548.92 39.28 548.92 24.28 632.11 24.28 632.11 0 517.99 0 517.99 103.14 632.73 103.14 632.73 78.4 548.92 78.4 548.92 62.01"/>
+    <path d="M785.04,19.48c-3.09-9.59-9.9-15.46-20.1-17.47-8.81-1.86-12.37-2.01-38.66-2.01h-74.38v25.82h74.38c19.17,0,23.35.62,26.6,4.33,2.44,2.68,3.63,6.81,4.02,14.65.11,2.1.15,4.47.15,7.15,0,1.29,0,44-.02,45.16-.28,19.83-3.57,21.21-30.44,21.21H0v26.29h726.28c34.79,0,43.92-1.55,51.8-8.66,7.15-6.57,9.62-16.3,9.87-39.97.02-1.42.02-44.36.02-45.88,0-1.89,0-3.64-.02-5.29-.13-13.03-.85-18.88-2.91-25.33Z"/>
+  </g>
+</svg>
+            </div>
+            <h1>Carrier Onboarding & Dispatch Agreement Setup</h1>
+            <p>Welcome! Please complete this form to get set up in our system.</p>
+        </header>
+
+        <form action="#" method="POST" id="onboardingForm">
+
+            <!-- Section 1: Company Information -->
+            <section class="form-section">
+                <h2>Section 1: Company Information</h2>
+                <div class="input-grid">
+                    <div class="form-group full-width">
+                        <label for="company-name">Company Name <span class="required-star">*</span></label>
+                        <input type="text" id="company-name" name="company_name" placeholder="Enter Legal Company Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tax-id">Federal Tax ID (EIN) <span class="required-star">*</span></label>
+                        <input type="text" id="tax-id" name="tax_id" placeholder="XX-XXXXXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mc-number">MC Number <span class="required-star">*</span></label>
+                        <input type="text" id="mc-number" name="mc_number" placeholder="Enter MC Number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dot-number">DOT Number <span class="required-star">*</span></label>
+                        <input type="text" id="dot-number" name="dot_number" placeholder="Enter DOT Number" required>
+                    </div>
+                     <div class="form-group">
+                        <label for="duns-number">DUNS Number</label>
+                        <input type="text" id="duns-number" name="duns_number" placeholder="(Optional)">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="physical-address">Physical Address <span class="required-star">*</span></label>
+                        <input type="text" id="physical-address" name="physical_address" placeholder="Street Address" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="physical_city" placeholder="City" required>
+                    </div>
+                     <div class="form-group">
+                        <input type="text" name="physical_state" placeholder="State" required>
+                    </div>
+                     <div class="form-group">
+                        <input type="text" name="physical_zip" placeholder="Zip Code" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="company-email">Main Company Email <span class="required-star">*</span></label>
+                        <input type="email" id="company-email" name="company_email" placeholder="contact@company.com" required>
+                    </div>
+                     <div class="form-group">
+                        <label for="company-phone">Main Company Phone <span class="required-star">*</span></label>
+                        <input type="tel" id="company-phone" name="company_phone" placeholder="(555) 555-5555" required>
+                    </div>
+                     <div class="form-group">
+                        <label for="company-fax">Fax Number</label>
+                        <input type="tel" id="company-fax" name="company_fax" placeholder="(Optional)">
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Section 2: Primary Officer -->
+            <section class="form-section">
+                <h2>Section 2: Primary Officer / Authorized Contact</h2>
+                <div class="input-grid">
+                    <div class="form-group">
+                        <label for="officer-name">Full Name <span class="required-star">*</span></label>
+                        <input type="text" id="officer-name" name="officer_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="officer-title">Title <span class="required-star">*</span></label>
+                        <input type="text" id="officer-title" name="officer_title" placeholder="e.g., Owner, CEO" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="officer-email">Direct Email <span class="required-star">*</span></label>
+                        <input type="email" id="officer-email" name="officer_email" required>
+                    </div>
+                     <div class="form-group">
+                        <label for="officer-mobile">Mobile Phone <span class="required-star">*</span></label>
+                        <input type="tel" id="officer-mobile" name="officer_mobile" required>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Identity Verification (NEW) -->
+            <section class="form-section">
+                <h2>Section 3: Identity Verification</h2>
+                <div class="verification-box">
+                    <p>To protect your account, we require the primary officer to complete a secure identity verification through Stripe. Please click the button below to start. You will be redirected back here upon completion.</p>
+                    <!-- 
+                        IMPORTANT: Replace "#" with your server-generated Stripe Identity URL.
+                        This URL should include a `return_url` parameter pointing back to this form.
+                    -->
+                    <a href="https://verify.stripe.com/v/6oUaEX2295SteGoaFt7EQ01" target="_blank" class="btn btn-submit" style="width: auto; background-color: #1D4ED8;">Start ID Verification</a>
+                    <div class="checkbox-item" style="margin-top: 1rem;">
+                        <input type="checkbox" id="verification-complete" name="verification_complete" required>
+                        <label for="verification-complete">I have successfully completed the identity verification process.</label>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Section 4: Driver Information -->
+            <section class="form-section">
+                <h2>Section 4: Driver Information</h2>
+                <div id="drivers-container">
+                    <div class="dynamic-item">
+                        <div class="input-grid">
+                            <div class="form-group">
+                                <label for="driver-name-1">Driver 1: Full Name <span class="required-star">*</span></label>
+                                <input type="text" id="driver-name-1" name="driver_name[]" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="driver-phone-1">Phone Number <span class="required-star">*</span></label>
+                                <input type="tel" id="driver-phone-1" name="driver_phone[]" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="driver-license-1">Driver's License # <span class="required-star">*</span></label>
+                                <input type="text" id="driver-license-1" name="driver_license[]" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="driver-license-exp-1">License Expiration Date <span class="required-star">*</span></label>
+                                <input type="date" id="driver-license-exp-1" name="driver_license_exp[]" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-add" onclick="addDriver()">+ Add Another Driver</button>
+            </section>
+
+            <!-- Section 5: Equipment Profile -->
+            <section class="form-section">
+                <h2>Section 5: Equipment Profile</h2>
+                <div id="equipment-container">
+                    <div class="dynamic-item">
+                         <div class="input-grid">
+                             <div class="form-group">
+                                <label for="equipment-type-1">Equipment Type</label>
+                                <select id="equipment-type-1" name="equipment_type[]">
+                                    <option value="">-- Select Type --</option>
+                                    <option value="Sleeper Truck">Sleeper Truck</option>
+                                    <option value="Day Cab Truck">Day Cab Truck</option>
+                                    <option value="53' Dry Van">53' Dry Van</option>
+                                    <option value="53' Reefer">53' Reefer</option>
+                                    <option value="Flatbed">Flatbed</option>
+                                    <option value="Step Deck">Step Deck</option>
+                                    <option value="Hotshot">Hotshot</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="equipment-quantity-1">Quantity</label>
+                                <input type="number" id="equipment-quantity-1" name="equipment_quantity[]" min="1" value="1">
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="equipment-vins-1">VINs / Unit Numbers</label>
+                                <textarea id="equipment-vins-1" name="equipment_vins[]" placeholder="List all VINs or unit numbers for this equipment type"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-add" onclick="addEquipment()">+ Add Equipment Type</button>
+            </section>
+            
+             <!-- Section 6: Insurance & Authority -->
+            <section class="form-section">
+                <h2>Section 6: Insurance & Authority Documents</h2>
+                 <div class="input-grid">
+                    <div class="form-group">
+                        <label for="insurance-company">Insurance Company Name <span class="required-star">*</span></label>
+                        <input type="text" id="insurance-company" name="insurance_company" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="insurance-agent">Agent Name & Phone <span class="required-star">*</span></label>
+                        <input type="text" id="insurance-agent" name="insurance_agent" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cargo-insurance">Cargo Insurance Amount <span class="required-star">*</span></label>
+                        <input type="text" id="cargo-insurance" name="cargo_insurance" placeholder="$100,000" required>
+                    </div>
+                     <div class="form-group">
+                        <label for="liability-insurance">Liability Insurance Amount <span class="required-star">*</span></label>
+                        <input type="text" id="liability-insurance" name="liability_insurance" placeholder="$1,000,000" required>
+                    </div>
+                    <div class="form-group upload-group full-width">
+                        <label for="file-coi">Certificate of Insurance (COI) <span class="required-star">*</span></label>
+                        <input type="file" id="file-coi" name="file_coi" required>
+                    </div>
+                    <div class="form-group upload-group full-width">
+                        <label for="file-w9">W-9 Form <span class="required-star">*</span></label>
+                        <input type="file" id="file-w9" name="file_w9" required>
+                    </div>
+                     <div class="form-group upload-group full-width">
+                        <label for="file-authority">MC Authority Letter <span class="required-star">*</span></label>
+                        <input type="file"id="file-authority" name="file_authority" required>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 7: Payment Information (NEW) -->
+            <section class="form-section">
+                <h2>Section 7: Payment Information</h2>
+                <div class="form-group">
+                    <label>How will you be receiving payments?<span class="required-star">*</span></label>
+                    <div class="radio-container">
+                        <div class="radio-item">
+                            <input type="radio" id="pay-factoring" name="payment_method" value="factoring" required>
+                            <label for="pay-factoring">Factoring Company</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="pay-carrier" name="payment_method" value="carrier">
+                            <label for="pay-carrier">Pay Directly to Carrier</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fields for Factoring -->
+                <div id="factoring-info" class="hidden dynamic-section" style="margin-top: 1.5rem;">
+                    <div class="input-grid">
+                        <div class="form-group full-width">
+                            <label for="factoring-name">Factoring Company Name</label>
+                            <input type="text" id="factoring-name" name="factoring_name">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="factoring-address">Factoring Company Address</label>
+                            <input type="text" id="factoring-address" name="factoring_address" placeholder="Street, City, State, Zip">
+                        </div>
+                        <div class="form-group">
+                            <label for="factoring-phone">Factoring Company Phone</label>
+                            <input type="tel" id="factoring-phone" name="factoring_phone">
+                        </div>
+                        <div class="form-group upload-group full-width">
+                            <label for="file-noa">Notice of Assignment (NOA)</label>
+                            <input type="file" id="file-noa" name="file_noa">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fields for Direct to Carrier -->
+                <div id="carrier-pay-info" class="hidden dynamic-section" style="margin-top: 1.5rem;">
+                     <div class="input-grid">
+                        <div class="form-group full-width">
+                            <label for="carrier-pay-name">Payee Name (if different from Company Name)</label>
+                            <input type="text" id="carrier-pay-name" name="carrier_pay_name">
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Section 8: Special Certificates -->
+            <section class="form-section">
+                <h2>Section 8: Special Certificates & Capabilities</h2>
+                <div class="checkbox-group">
+                    <p class="checkbox-group-title">Check all that apply:</p>
+                    <div class="checkbox-container">
+                        <div class="checkbox-item"><input type="checkbox" id="cert-hazmat" name="certs[]" value="Hazmat"><label for="cert-hazmat">Hazmat</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="cert-twic" name="certs[]" value="TWIC"><label for="cert-twic">TWIC Card</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="cert-carb" name="certs[]" value="CARB"><label for="cert-carb">CARB Compliant</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="cert-team" name="certs[]" value="Team Drivers"><label for="cert-team">Team Drivers</label></div>
+                        <div class="checkbox-item"><input type="checkbox" id="cert-liftgate" name="certs[]" value="Liftgate"><label for="cert-liftgate">Liftgate Service</label></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 9: Lane & Rate Preferences -->
+            <section class="form-section">
+                <h2>Section 9: Lane & Rate Preferences</h2>
+                 <div id="lanes-container">
+                     <div class="dynamic-item">
+                         <div class="input-grid">
+                             <div class="form-group">
+                                 <label for="lane-origin-1">Preferred Origin(s) <span class="required-star">*</span></label>
+                                 <input type="text" id="lane-origin-1" name="lane_origin[]" placeholder="e.g., Midwest, Chicago IL" required>
+                             </div>
+                             <div class="form-group">
+                                 <label for="lane-destination-1">Preferred Destination(s) <span class="required-star">*</span></label>
+                                 <input type="text" id="lane-destination-1" name="lane_destination[]" placeholder="e.g., Southeast, FL/GA" required>
+                             </div>
+                             <div class="form-group full-width">
+                                 <label for="lane-rate-1">Target Rate Per Mile (All-In) <span class="required-star">*</span></label>
+                                 <input type="text" id="lane-rate-1" name="lane_rate[]" placeholder="$2.50/mile" required>
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+                 <button type="button" class="btn btn-add" onclick="addLane()">+ Add Lane Preference</button>
+
+                 <div class="form-group full-width" style="margin-top: 2rem;">
+                     <label for="general-notes">General Notes</label>
+                     <textarea id="general-notes" name="general_notes" placeholder="e.g., No NYC, Driver home on weekends, Prefer loads under 40,000 lbs, etc."></textarea>
+                 </div>
+            </section>
+
+            <button type="submit" class="btn btn-submit">Submit Onboarding Form</button>
+        </form>
+    </div>
+
+    <script>
+        // --- Dynamic Section for Drivers ---
+        let driverCount = 1;
+        function addDriver() {
+            driverCount++;
+            const container = document.getElementById('drivers-container');
+            const newDriver = document.createElement('div');
+            newDriver.className = 'dynamic-item';
+            newDriver.innerHTML = `
+                <div class="input-grid">
+                    <div class="form-group">
+                        <label for="driver-name-${driverCount}">Driver ${driverCount}: Full Name <span class="required-star">*</span></label>
+                        <input type="text" id="driver-name-${driverCount}" name="driver_name[]" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="driver-phone-${driverCount}">Phone Number <span class="required-star">*</span></label>
+                        <input type="tel" id="driver-phone-${driverCount}" name="driver_phone[]" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="driver-license-${driverCount}">Driver's License # <span class="required-star">*</span></label>
+                        <input type="text" id="driver-license-${driverCount}" name="driver_license[]" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="driver-license-exp-${driverCount}">License Expiration Date <span class="required-star">*</span></label>
+                        <input type="date" id="driver-license-exp-${driverCount}" name="driver_license_exp[]" required>
+                    </div>
+                </div>
+            `;
+            container.appendChild(newDriver);
+        }
+
+        // --- Dynamic Section for Equipment ---
+        let equipmentCount = 1;
+        function addEquipment() {
+            equipmentCount++;
+            const container = document.getElementById('equipment-container');
+            const newEquipment = document.createElement('div');
+            newEquipment.className = 'dynamic-item';
+            newEquipment.innerHTML = `
+                <div class="input-grid">
+                    <div class="form-group">
+                        <label for="equipment-type-${equipmentCount}">Equipment Type</label>
+                        <select id="equipment-type-${equipmentCount}" name="equipment_type[]">
+                            <option value="">-- Select Type --</option>
+                            <option value="Sleeper Truck">Sleeper Truck</option>
+                            <option value="Day Cab Truck">Day Cab Truck</option>
+                            <option value="53' Dry Van">53' Dry Van</option>
+                            <option value="53' Reefer">53' Reefer</option>
+                            <option value="Flatbed">Flatbed</option>
+                            <option value="Step Deck">Step Deck</option>
+                            <option value="Hotshot">Hotshot</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="equipment-quantity-${equipmentCount}">Quantity</label>
+                        <input type="number" id="equipment-quantity-${equipmentCount}" name="equipment_quantity[]" min="1" value="1">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="equipment-vins-${equipmentCount}">VINs / Unit Numbers</label>
+                        <textarea id="equipment-vins-${equipmentCount}" name="equipment_vins[]" placeholder="List all VINs or unit numbers for this equipment type"></textarea>
+                    </div>
+                </div>
+            `;
+            container.appendChild(newEquipment);
+        }
+        
+        // --- Dynamic Section for Lanes ---
+        let laneCount = 1;
+        function addLane() {
+            laneCount++;
+            const container = document.getElementById('lanes-container');
+            const newLane = document.createElement('div');
+            newLane.className = 'dynamic-item';
+            newLane.innerHTML = `
+                <div class="input-grid">
+                    <div class="form-group">
+                        <label for="lane-origin-${laneCount}">Preferred Origin(s) <span class="required-star">*</span></label>
+                        <input type="text" id="lane-origin-${laneCount}" name="lane_origin[]" placeholder="e.g., Midwest, Chicago IL" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lane-destination-${laneCount}">Preferred Destination(s) <span class="required-star">*</span></label>
+                        <input type="text" id="lane-destination-${laneCount}" name="lane_destination[]" placeholder="e.g., Southeast, FL/GA" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="lane-rate-${laneCount}">Target Rate Per Mile (All-In) <span class="required-star">*</span></label>
+                        <input type="text" id="lane-rate-${laneCount}" name="lane_rate[]" placeholder="$2.50/mile" required>
+                    </div>
+                </div>
+            `;
+            container.appendChild(newLane);
+        }
+
+        // --- Logic for showing/hiding payment info ---
+        document.addEventListener('DOMContentLoaded', function() {
+            const paymentRadios = document.querySelectorAll('input[name="payment_method"]');
+            const factoringInfo = document.getElementById('factoring-info');
+            const carrierPayInfo = document.getElementById('carrier-pay-info');
+            const factoringInputs = factoringInfo.querySelectorAll('input, select');
+
+            paymentRadios.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    if (this.value === 'factoring') {
+                        factoringInfo.classList.remove('hidden');
+                        carrierPayInfo.classList.add('hidden');
+                        // Make factoring fields required when visible
+                        factoringInputs.forEach(input => input.required = true);
+                    } else {
+                        factoringInfo.classList.add('hidden');
+                        carrierPayInfo.classList.remove('hidden');
+                        // Make factoring fields not required when hidden
+                        factoringInputs.forEach(input => input.required = false);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
